@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Menu, X, Instagram, MessageCircle, MapPin, Mail, Users, Map, Briefcase, Heart, ArrowLeft } from 'lucide-react';
+import { Menu, X, Instagram, MessageCircle, MapPin, Mail, Users, Map, Briefcase, Heart, } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { Poppins } from 'next/font/google';
@@ -40,7 +40,7 @@ const Tentang = () => {
         { rt: null, rw: 'RW 001', ketua: 'HADIMAN NUR', kk: 10 },
       ],
     },
-      {
+    {
       name: 'Karya Muda',
       kepala: 'DODI HARTONO',
       rtrw: [
@@ -52,7 +52,6 @@ const Tentang = () => {
         { rt: null, rw: 'RW 002', ketua: 'Ali Rahman', kk: 10 },
       ],
     },
-  
     {
       name: 'Karya Utama',
       kepala: 'FAUZI YUNUS',
@@ -64,7 +63,7 @@ const Tentang = () => {
         { rt: null, rw: 'RW 003', ketua: 'USMAN', kk: 10 },
       ],
     },
-     {
+    {
       name: 'Karya Maju',
       kepala: 'ALYAS',
       rtrw: [
@@ -78,7 +77,7 @@ const Tentang = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 font-['Poppins'] overflow-hidden">
+    <div className={`min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 ${poppins.className} overflow-hidden`}>
       <style jsx global>{`
         @keyframes pulse-slow {
           0%, 100% {
@@ -224,7 +223,7 @@ const Tentang = () => {
               Desa Sungai Belidak, terletak di Kecamatan Sungai Kakap, Kabupaten Kubu Raya, Kalimantan Barat, merupakan salah satu desa tertua di wilayah ini. Berdasarkan catatan sejarah, desa ini telah ada sejak masa Kesultanan Pontianak, dengan kepemimpinan awal oleh Matuah H. Husein pada tahun 1317 H (sekitar abad ke-19).
             </p>
             <p className="mb-4">
-              Nama "Sungai Belidak" berasal dari karakteristik geografisnya yang kaya akan sungai dan sumber air, menjadi tulang punggung kehidupan masyarakat yang mayoritas bermata pencaharian sebagai petani dan nelayan. Desa ini berkembang melalui semangat gotong royong dan budaya lokal yang kuat, dengan pengaruh adat Melayu yang masih terasa hingga kini.
+              Nama &quot;Sungai Belidak&quot; berasal dari karakteristik geografisnya yang kaya akan sungai dan sumber air, menjadi tulang punggung kehidupan masyarakat yang mayoritas bermata pencaharian sebagai petani dan nelayan. Desa ini berkembang melalui semangat gotong royong dan budaya lokal yang kuat, dengan pengaruh adat Melayu yang masih terasa hingga kini.
             </p>
             <p>
               Seiring waktu, kepemimpinan desa berpindah dari Matuah H. Husein kepada Matuah H. Djelai, Ponggawa H. Idris, hingga Ponggawa H. Usman. Pada era modern, kepemimpinan dilanjutkan oleh Kepala Desa seperti Mustafa Kamal (hingga 2003), Mustakim (2003-2008), Jumher (2008-2013), dan saat ini dipegang oleh Kepala Desa Effendi H. sejak 2016.
@@ -251,7 +250,7 @@ const Tentang = () => {
         >
           <h3 className="text-2xl font-bold text-teal-800 mb-4">Visi</h3>
           <p className="mb-4">
-            "Menjadikan Desa Sungai Belidak sebagai desa yang sejahtera, mandiri, dan berwawasan lingkungan dengan memanfaatkan potensi lokal melalui semangat gotong royong dan inovasi digital."
+            &quot;Menjadikan Desa Sungai Belidak sebagai desa yang sejahtera, mandiri, dan berwawasan lingkungan dengan memanfaatkan potensi lokal melalui semangat gotong royong dan inovasi digital.&quot;
           </p>
           <h3 className="text-2xl font-bold text-teal-800 mb-4">Misi</h3>
           <ul className="list-disc pl-6 space-y-2">
@@ -501,7 +500,7 @@ const Tentang = () => {
               </tr>
             </thead>
             {dusunData.map((dusun, index) => (
-              <tbody key={index} scope="rowgroup">
+              <tbody key={index}>
                 {dusun.rtrw.map((entry, idx) => (
                   <tr
                     key={`${index}-${idx}`}

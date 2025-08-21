@@ -6,13 +6,7 @@ import Image from 'next/image';
 import { Menu, X, Instagram, MessageCircle, MapPin, Mail, FileText, Clock, Phone, User, Users, Baby, Briefcase } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
-import { Poppins } from 'next/font/google';
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
-  display: 'swap',
-});
 
 const LayananPublik = () => {
   const [menuOpen, setMenuOpen] = useState(false);

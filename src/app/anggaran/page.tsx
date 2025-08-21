@@ -2,12 +2,10 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Menu } from 'lucide-react';
+import { X, Menu, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-
-// Ensure Poppins font is loaded
 import { Poppins } from 'next/font/google';
 
 const poppins = Poppins({
@@ -190,7 +188,7 @@ const apbdes2025 = [
 ];
 
 // Format number as Indonesian Rupiah
-const formatRupiah = (number) => {
+const formatRupiah = (number: number) => {
   return new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
@@ -203,7 +201,7 @@ const APBDES = () => {
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 font-['Poppins'] overflow-hidden">
+    <div className={`min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 ${poppins.className} overflow-hidden`}>
       <style jsx global>{`
         @keyframes pulse-slow {
           0%, 100% {
@@ -313,6 +311,7 @@ const APBDES = () => {
           )}
         </AnimatePresence>
       </header>
+
       {/* Main Content */}
       <motion.section
         initial={{ opacity: 0, y: 50 }}
@@ -438,13 +437,18 @@ const APBDES = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="text-center"
+            className="max-w-5xl mx-auto text-center mb-12 sm:mb-16"
           >
-            <Link
-              href="/"
-              className="inline-block bg-teal-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-coral-300 transition-colors duration-300 animate-pulse-slow"
-            >
-              Kembali
+            <Link href="/">
+              <motion.button
+                whileHover={{ scale: 1.05, boxShadow: '0 0 10px rgba(45, 212, 191, 0.5)' }}
+                whileTap={{ scale: 0.95 }}
+                className="inline-flex items-center bg-teal-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-coral-300 transition-colors duration-300 animate-pulse-slow"
+                aria-label="Kembali ke halaman beranda"
+              >
+                <ArrowLeft className="w-5 h-5 mr-2" />
+                Kembali
+              </motion.button>
             </Link>
           </motion.div>
         </div>

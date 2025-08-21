@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Music, Menu, Instagram, MessageCircle, MapPin, Mail } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Menu, Instagram, MessageCircle, MapPin, Mail, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -55,17 +55,38 @@ const navItems = [
 ];
 
 const GaleriDesa = () => {
-  const [selectedIndex, setSelectedIndex] = useState(null);
-  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
-  const audioRef = useRef(null);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const pathname = usePathname();
+
+  // Define handlers with useCallback to ensure stability
+  const handleClose = useCallback(() => {
+    setSelectedIndex(null);
+  }, []);
+
+  const handlePrev = useCallback(() => {
+    if (selectedIndex !== null) {
+      setSelectedIndex((prev) => {
+        if (prev === null) return null;
+        return prev === 0 ? galleryItems.length - 1 : prev - 1;
+      });
+    }
+  }, [selectedIndex]);
+
+  const handleNext = useCallback(() => {
+    if (selectedIndex !== null) {
+      setSelectedIndex((prev) => {
+        if (prev === null) return null;
+        return prev === galleryItems.length - 1 ? 0 : prev +1;
+      });
+    }
+  }, [selectedIndex]);
 
   // Handle keyboard navigation for modal
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (selectedIndex === null) return;
       if (e.key === 'ArrowLeft') handlePrev();
       if (e.key === 'ArrowRight') handleNext();
@@ -73,19 +94,19 @@ const GaleriDesa = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIndex]);
+  }, [selectedIndex, handleClose, handleNext, handlePrev]);
 
   // Handle swipe gestures for modal
-  const handleTouchStart = (e) => {
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX);
-  };
+  }, []);
 
-  const handleTouchMove = (e) => {
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
     setTouchEnd(e.targetTouches[0].clientX);
-  };
+  }, []);
 
-  const handleTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
+  const handleTouchEnd = useCallback(() => {
+    if (touchStart === null || touchEnd === null) return;
     const distance = touchStart - touchEnd;
     const minSwipeDistance = 50;
     if (distance > minSwipeDistance) {
@@ -95,48 +116,11 @@ const GaleriDesa = () => {
     }
     setTouchStart(null);
     setTouchEnd(null);
-  };
+  }, [touchStart, touchEnd, handleNext, handlePrev]);
 
-  const handleOpen = (index) => {
+  const handleOpen = useCallback((index: number) => {
     setSelectedIndex(index);
-    if (!isMusicPlaying) {
-      audioRef.current.play().catch((err) => console.error('Audio playback error:', err));
-      setIsMusicPlaying(true);
-    }
-  };
-
-  const handleClose = () => {
-    setSelectedIndex(null);
-    if (isMusicPlaying) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      setIsMusicPlaying(false);
-    }
-  };
-
-  const handlePrev = () => {
-    if (selectedIndex !== null) {
-      setSelectedIndex((prev) => (prev === 0 ? galleryItems.length - 1 : prev - 1));
-    }
-  };
-
-  const handleNext = () => {
-    if (selectedIndex !== null) {
-      setSelectedIndex((prev) => (prev === galleryItems.length - 1 ? 0 : prev + 1));
-    }
-  };
-
-  const toggleMusic = () => {
-    if (audioRef.current) {
-      if (isMusicPlaying) {
-        audioRef.current.pause();
-        setIsMusicPlaying(false);
-      } else {
-        audioRef.current.play().catch((err) => console.error('Audio playback error:', err));
-        setIsMusicPlaying(true);
-      }
-    }
-  };
+  }, []);
 
   // Separate images and videos
   const images = galleryItems.filter((item) => item.type === 'image');
@@ -147,8 +131,8 @@ const GaleriDesa = () => {
   const row2 = images.slice(Math.ceil(images.length / 3), Math.ceil((2 * images.length) / 3));
   const row3 = images.slice(Math.ceil((2 * images.length) / 3));
 
-    return (
-    <div className="min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 font-['Poppins'] overflow-hidden">
+  return (
+    <div className={`min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 ${poppins.className} overflow-hidden`}>
       <style jsx global>{`
         @keyframes pulse-slow {
           0%, 100% {
@@ -272,7 +256,7 @@ const GaleriDesa = () => {
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8, type: 'spring', bounce: 0.4 }}
-            className="text-3xl md:text-4xl font-extrabold text-teal-800 text-center mb-12 leading-snug"
+            className="text-3xl md:text-4xl font-extrabold text-teal-800 text-center mb-12 leading-snug animate-pulse-slow"
           >
             Galeri Desa Sungai Belidak
           </motion.h2>
@@ -346,6 +330,26 @@ const GaleriDesa = () => {
             </div>
           )}
 
+          {/* Kembali Button */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="max-w-5xl mx-auto text-center mb-12 sm:mb-16"
+          >
+            <Link href="/">
+              <motion.button
+                whileHover={{ scale: 1.05, boxShadow: '0 0 10px rgba(45, 212, 191, 0.5)' }}
+                whileTap={{ scale: 0.95 }}
+                className="inline-flex items-center bg-teal-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-coral-300 transition-colors duration-300 animate-pulse-slow"
+                aria-label="Kembali ke halaman beranda"
+              >
+                <ArrowLeft className="w-5 h-5 mr-2" />
+                Kembali
+              </motion.button>
+            </Link>
+          </motion.div>
+
           {/* Modal */}
           <AnimatePresence mode="wait">
             {selectedIndex !== null && (
@@ -370,17 +374,6 @@ const GaleriDesa = () => {
                   aria-label="Tutup galeri modal"
                 >
                   <X size={26} />
-                </motion.button>
-
-                {/* Tombol Musik */}
-                <motion.button
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="absolute top-4 left-4 bg-white/20 p-3 rounded-full text-white hover:bg-[var(--color-teal-400)]/80 transition-all duration-300"
-                  onClick={(e) => { e.stopPropagation(); toggleMusic(); }}
-                  aria-label={isMusicPlaying ? 'Matikan musik latar' : 'Putar musik latar'}
-                >
-                  <Music className={isMusicPlaying ? 'text-[var(--color-coral-400)]' : 'text-[var(--color-teal-400)]'} size={26} />
                 </motion.button>
 
                 {/* Tombol Navigasi */}
@@ -437,106 +430,103 @@ const GaleriDesa = () => {
             )}
           </AnimatePresence>
 
-          {/* Musik Romantis */}
-          <audio ref={audioRef} src="/musik-romantis.mp3" loop />
+          {/* Footer */}
+          <footer className="bg-teal-900 text-white py-12">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="flex flex-col items-center space-y-8"
+              >
+                <div className="text-center">
+                  <h1 className="text-2xl md:text-3xl font-bold text-[var(--color-coral-400)] tracking-tight">
+                    Desa Sungai Belidak
+                  </h1>
+                  <p className="text-sm text-[var(--color-teal-400)]/80 mt-1">
+                    Kec. Sungai Kakap, Kabupaten Kubu Raya, Kalimantan Barat
+                  </p>
+                </div>
+                <div className="flex flex-wrap justify-center gap-6 md:gap-8 text-base md:text-lg font-medium">
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className={`relative capitalize transition-colors duration-300 ${
+                        pathname === item.href
+                          ? 'text-[var(--color-coral-300)] font-bold'
+                          : 'text-[var(--color-teal-400)] hover:text-[var(--color-coral-300)]'
+                      }`}
+                      aria-label={`Navigasi ke halaman ${item.label}`}
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        className={`absolute left-0 -bottom-0.5 h-0.5 ${
+                          pathname === item.href
+                            ? 'bg-[var(--color-coral-300)] w-full'
+                            : 'bg-[var(--color-coral-300)] w-0 group-hover:w-full'
+                        } transition-all duration-300`}
+                      ></span>
+                    </Link>
+                  ))}
+                </div>
+                <div className="flex flex-col items-center gap-4">
+                  <h3 className="text-lg md:text-xl font-semibold text-[var(--color-coral-300)]">
+                    Hubungi Kami
+                  </h3>
+                  <div className="flex justify-center gap-6 md:gap-8">
+                    <motion.a
+                      href="https://instagram.com/desasungaibelidak"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
+                      aria-label="Ikuti Desa Sungai Belidak di Instagram"
+                      whileHover={{ scale: 1.3, rotate: 5 }}
+                      whileTap={{ scale: 0.9 }}
+                    >
+                      <Instagram className="w-7 h-7" />
+                    </motion.a>
+                    <motion.a
+                      href="https://wa.me/6281234567890"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
+                      aria-label="Hubungi Desa Sungai Belidak melalui WhatsApp"
+                      whileHover={{ scale: 1.3, rotate: 5 }}
+                      whileTap={{ scale: 0.9 }}
+                    >
+                      <MessageCircle className="w-7 h-7" />
+                    </motion.a>
+                    <motion.a
+                      href="mailto:desasungaibelidak@example.com"
+                      className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
+                      aria-label="Kirim email ke Desa Sungai Belidak"
+                      whileHover={{ scale: 1.3, rotate: 5 }}
+                      whileTap={{ scale: 0.9 }}
+                    >
+                      <Mail className="w-7 h-7" />
+                    </motion.a>
+                    <motion.a
+                      href="https://maps.google.com/?q=Desa+Sungai+Belidak"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
+                      aria-label="Lihat Desa Sungai Belidak di Google Maps"
+                      whileHover={{ scale: 1.3, rotate: 5 }}
+                      whileTap={{ scale: 0.9 }}
+                    >
+                      <MapPin className="w-7 h-7" />
+                    </motion.a>
+                  </div>
+                </div>
+                <p className="text-sm text-[var(--color-teal-400)]/80 text-center max-w-2xl">
+                  © 2025 <span className="font-semibold text-white">Desa Sungai Belidak</span>. Dibuat oleh KKU Kelompok 80 Universitas Muhammadiyah Pontianak.
+                </p>
+              </motion.div>
+            </div>
+          </footer>
         </div>
       </motion.section>
-
-      {/* Footer */}
-      <footer className="bg-teal-900 text-white py-12">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="flex flex-col items-center space-y-8"
-          >
-            <div className="text-center">
-              <h1 className="text-2xl md:text-3xl font-bold text-[var(--color-coral-400)] tracking-tight">
-                Desa Sungai Belidak
-              </h1>
-              <p className="text-sm text-[var(--color-teal-400)]/80 mt-1">
-                Kec. Sungai Kakap, Kabupaten Kubu Raya, Kalimantan Barat
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-6 md:gap-8 text-base md:text-lg font-medium">
-              {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={`relative capitalize transition-colors duration-300 ${
-                    pathname === item.href
-                      ? 'text-[var(--color-coral-300)] font-bold'
-                      : 'text-[var(--color-teal-400)] hover:text-[var(--color-coral-300)]'
-                  }`}
-                  aria-label={`Navigasi ke halaman ${item.label}`}
-                >
-                  <span>{item.label}</span>
-                  <span
-                    className={`absolute left-0 -bottom-0.5 h-0.5 ${
-                      pathname === item.href
-                        ? 'bg-[var(--color-coral-300)] w-full'
-                        : 'bg-[var(--color-coral-300)] w-0 group-hover:w-full'
-                    } transition-all duration-300`}
-                  ></span>
-                </Link>
-              ))}
-            </div>
-            <div className="flex flex-col items-center gap-4">
-              <h3 className="text-lg md:text-xl font-semibold text-[var(--color-coral-300)]">
-                Hubungi Kami
-              </h3>
-              <div className="flex justify-center gap-6 md:gap-8">
-                <motion.a
-                  href="https://instagram.com/desasungaibelidak"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
-                  aria-label="Ikuti Desa Sungai Belidak di Instagram"
-                  whileHover={{ scale: 1.3, rotate: 5 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <Instagram className="w-7 h-7" />
-                </motion.a>
-                <motion.a
-                  href="https://wa.me/6281234567890"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
-                  aria-label="Hubungi Desa Sungai Belidak melalui WhatsApp"
-                  whileHover={{ scale: 1.3, rotate: 5 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <MessageCircle className="w-7 h-7" />
-                </motion.a>
-                <motion.a
-                  href="mailto:desasungaibelidak@example.com"
-                  className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
-                  aria-label="Kirim email ke Desa Sungai Belidak"
-                  whileHover={{ scale: 1.3, rotate: 5 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <Mail className="w-7 h-7" />
-                </motion.a>
-                <motion.a
-                  href="https://maps.google.com/?q=Desa+Sungai+Belidak"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
-                  aria-label="Lihat Desa Sungai Belidak di Google Maps"
-                  whileHover={{ scale: 1.3, rotate: 5 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <MapPin className="w-7 h-7" />
-                </motion.a>
-              </div>
-            </div>
-            <p className="text-sm text-[var(--color-teal-400)]/80 text-center max-w-2xl">
-              © 2025 <span className="font-semibold text-white">Desa Sungai Belidak</span>. Dibuat oleh KKU Kelompok 80 Universitas Muhammadiyah Pontianak.
-            </p>
-          </motion.div>
-        </div>
-      </footer>
     </div>
   );
 };

@@ -16,7 +16,7 @@ const poppins = Poppins({
 
 const Organisasi = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const pathname = usePathname();
 
   const navItems = [
@@ -46,7 +46,7 @@ const Organisasi = () => {
     },
   ];
 
-  const handleImageClick = (image) => {
+  const handleImageClick = (image: string) => {
     setSelectedImage(image);
   };
 
@@ -55,7 +55,7 @@ const Organisasi = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 font-['Poppins'] overflow-hidden">
+    <div className={`min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 ${poppins.className} overflow-hidden`}>
       <style jsx global>{`
         @keyframes pulse-slow {
           0%, 100% {
