@@ -1,3 +1,5 @@
+
+
 'use client';
 
 import React, { useState } from 'react';
@@ -6,13 +8,7 @@ import Image from 'next/image';
 import { Menu, X, Instagram, MessageCircle, MapPin, Mail, Users, Map, Briefcase, Heart, } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
-import { Poppins } from 'next/font/google';
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
-  display: 'swap',
-});
 
 const Tentang = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,7 +19,6 @@ const Tentang = () => {
     { label: 'Profil Desa', href: '/tentang' },
     { label: 'Potensi', href: '/potensi' },
     { label: 'Layanan Publik', href: '/layanan-publik' },
-    { label: 'Berita & Pengumuman', href: '/berita' },
     { label: 'Kontak', href: '/kontak' },
   ];
 
@@ -75,9 +70,8 @@ const Tentang = () => {
       ],
     },
   ];
-
   return (
-    <div className={`min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 ${poppins.className} overflow-hidden`}>
+    <div className="min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 font-['Poppins'] overflow-hidden">
       <style jsx global>{`
         @keyframes pulse-slow {
           0%, 100% {
@@ -108,14 +102,16 @@ const Tentang = () => {
       <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <div className="flex items-center space-x-4">
-            <Image
-              src="/logoo.png"
-              alt="Logo Desa Sungai Belidak"
-              width={60}
-              height={60}
-              className="object-contain"
-              priority
-            />
+            <div className="bg-white rounded-full p-2">
+              <Image
+                src="/logoo.png"
+                alt="Logo Desa Sungai Belidak"
+                width={60}
+                height={60}
+                className="object-contain"
+                priority
+              />
+            </div>
             <div className="flex flex-col">
               <h1 className="text-2xl md:text-3xl font-extrabold text-coral-300 tracking-wide">
                 Desa Sungai Belidak
@@ -187,7 +183,6 @@ const Tentang = () => {
           )}
         </AnimatePresence>
       </header>
-
       {/* Sejarah Desa */}
       <motion.section
         initial={{ opacity: 0, y: 50 }}
@@ -310,20 +305,20 @@ const Tentang = () => {
               <h3 className="text-xl font-bold text-teal-800 mb-4 text-center">Perangkat Desa</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  { role: 'Sekretaris Desa', name: 'BAHARUDIN', image: '/sekretaris-desa.jpg', desc: 'Mengelola administrasi dan dokumen resmi desa.' },
-                  { role: 'Kaur Keuangan', name: 'MUSLIMIN', image: '/kaur-keuangan.jpg', desc: 'Bertanggung jawab atas pengelolaan anggaran desa.' },
-                  { role: 'Kaur Perencanaan', name: 'SINTA OKTAVIA', image: '/kaur-pembangunan.jpg', desc: 'Mengawasi proyek infrastruktur dan pembangunan.' },
-                  { role: 'Kaur TU Dan Umum', name: 'ERNA SUSANTI', image: '/kaur-pemerintahan.jpg', desc: 'Mendukung pelaksanaan tugas-tugas pemerintahan.' },
-                  { role: 'Staf Pembantu Kaur TU Dan Umum', name: 'MUSTAFA', image: '/kepala-urusan.jpg', desc: 'Mengelola urusan pemerintahan desa.' },
-                  { role: 'Kasi Pemerintahan', name: 'EVI SULASTRI', image: '/kepala-dusun.jpg', desc: 'Mengkoordinasikan kegiatan di tingkat dusun.' },
-                  { role: 'Kasi Kesejahteraan', name: 'EMA', image: '/kepala-dusun.jpg', desc: 'Mengelola program kesejahteraan masyarakat.' },
-                  { role: 'Kasi Pelayanan', name: 'MARYATI', image: '/kepala-dusun.jpg', desc: 'Mengelola program kesejahteraan masyarakat.' },
-                  { role: 'Staf Pembantu Kasi Pemerintahan', name: 'HAMID', image: '/kepala-dusun.jpg', desc: 'Mengelola program kesejahteraan masyarakat.' },
+                  { role: 'Sekretaris Desa', name: 'BAHARUDIN', image: '/BAHARUDIN.png', desc: 'Mengelola administrasi dan dokumen resmi desa.' },
+                  { role: 'Kaur Keuangan', name: 'MUSLIMIN', image: '/MUSTAFA.png', desc: 'Bertanggung jawab atas pengelolaan anggaran desa.' },
+                  { role: 'Kaur Perencanaan', name: 'SINTA OKTAVIA', image: '/SINTA.png', desc: 'Mengawasi proyek infrastruktur dan pembangunan.' },
+                  { role: 'Kaur TU Dan Umum', name: 'ERNA SUSANTI', image: '/ERNA.png', desc: 'Mendukung pelaksanaan tugas-tugas pemerintahan.' },
+                  { role: 'Staf Pembantu Kaur TU Dan Umum', name: 'MUSTAFA', image: '/MUSTAFA.png', desc: 'Mengelola urusan pemerintahan desa.' },
+                  { role: 'Kasi Pemerintahan', name: 'EVI SULASTRI', image: '/EVI.png', desc: 'Mengkoordinasikan kegiatan di tingkat dusun.' },
+                  { role: 'Kasi Kesejahteraan', name: 'EMA', image: '/EMA.png', desc: 'Mengelola program kesejahteraan masyarakat.' },
+                  { role: 'Kasi Pelayanan', name: 'MARYATI', image: '/MARYATI.png', desc: 'Mengelola program kesejahteraan masyarakat.' },
+                  { role: 'Staf Pembantu Kasi Pemerintahan', name: 'HAMID', image: '/HAMID.png', desc: 'Mengelola program kesejahteraan masyarakat.' },
                   { role: 'Kepala Dusun Karya Muda', name: 'Dodi Hartono', image: '/dusun.jpg', desc: 'Mengkoordinasikan kegiatan di tingkat dusun.' },
-                  { role: 'Kepala Dusun Karya Tani', name: 'SUPARDI', image: '/kepala-dusun.jpg', desc: 'Mengkoordinasikan kegiatan di tingkat dusun.' },
-                  { role: 'Kepala Dusun Karya Maju', name: 'ALYAS', image: '/kepala-dusun.jpg', desc: 'Mengkoordinasikan kegiatan di tingkat dusun.' },
-                  { role: 'Kepala Dusun Karya Utama', name: 'FAUZI YUNUS', image: '/kepala-dusun.jpg', desc: 'Mengkoordinasikan kegiatan di tingkat dusun.' },
-                  { role: 'Petugas Digital', name: 'RISKI KURNIAWAN', image: '/kepala-dusun.jpg', desc: 'Mengelola program kesejahteraan masyarakat.' },
+                  { role: 'Kepala Dusun Karya Tani', name: 'SUPARDI', image: '/SUPARDI.png', desc: 'Mengkoordinasikan kegiatan di tingkat dusun.' },
+                  { role: 'Kepala Dusun Karya Maju', name: 'ALYAS', image: '/ALYAS.png', desc: 'Mengkoordinasikan kegiatan di tingkat dusun.' },
+                  { role: 'Kepala Dusun Karya Utama', name: 'FAUZI YUNUS', image: '/FAUZI.png', desc: 'Mengkoordinasikan kegiatan di tingkat dusun.' },
+                  { role: 'Petugas Digital', name: 'RISKI KURNIAWAN', image: '/RISKI.png', desc: 'Mengelola program kesejahteraan masyarakat.' },
                 ].map((person, idx) => (
                   <div key={idx} className="flex flex-col items-center text-center">
                     <Image

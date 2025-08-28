@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Menu, Instagram, MessageCircle, MapPin, Mail, ArrowLeft } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Menu,  ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -50,7 +50,6 @@ const navItems = [
   { label: 'Profil Desa', href: '/tentang' },
   { label: 'Potensi', href: '/potensi' },
   { label: 'Layanan Publik', href: '/layanan-publik' },
-  { label: 'Berita & Pengumuman', href: '/berita' },
   { label: 'Kontak', href: '/kontak' },
 ];
 
@@ -376,6 +375,8 @@ const GaleriDesa = () => {
                   <X size={26} />
                 </motion.button>
 
+
+
                 {/* Tombol Navigasi */}
                 <motion.button
                   whileHover={{ scale: 1.1, rotate: 5 }}
@@ -430,101 +431,6 @@ const GaleriDesa = () => {
             )}
           </AnimatePresence>
 
-          {/* Footer */}
-          <footer className="bg-teal-900 text-white py-12">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                className="flex flex-col items-center space-y-8"
-              >
-                <div className="text-center">
-                  <h1 className="text-2xl md:text-3xl font-bold text-[var(--color-coral-400)] tracking-tight">
-                    Desa Sungai Belidak
-                  </h1>
-                  <p className="text-sm text-[var(--color-teal-400)]/80 mt-1">
-                    Kec. Sungai Kakap, Kabupaten Kubu Raya, Kalimantan Barat
-                  </p>
-                </div>
-                <div className="flex flex-wrap justify-center gap-6 md:gap-8 text-base md:text-lg font-medium">
-                  {navItems.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className={`relative capitalize transition-colors duration-300 ${
-                        pathname === item.href
-                          ? 'text-[var(--color-coral-300)] font-bold'
-                          : 'text-[var(--color-teal-400)] hover:text-[var(--color-coral-300)]'
-                      }`}
-                      aria-label={`Navigasi ke halaman ${item.label}`}
-                    >
-                      <span>{item.label}</span>
-                      <span
-                        className={`absolute left-0 -bottom-0.5 h-0.5 ${
-                          pathname === item.href
-                            ? 'bg-[var(--color-coral-300)] w-full'
-                            : 'bg-[var(--color-coral-300)] w-0 group-hover:w-full'
-                        } transition-all duration-300`}
-                      ></span>
-                    </Link>
-                  ))}
-                </div>
-                <div className="flex flex-col items-center gap-4">
-                  <h3 className="text-lg md:text-xl font-semibold text-[var(--color-coral-300)]">
-                    Hubungi Kami
-                  </h3>
-                  <div className="flex justify-center gap-6 md:gap-8">
-                    <motion.a
-                      href="https://instagram.com/desasungaibelidak"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
-                      aria-label="Ikuti Desa Sungai Belidak di Instagram"
-                      whileHover={{ scale: 1.3, rotate: 5 }}
-                      whileTap={{ scale: 0.9 }}
-                    >
-                      <Instagram className="w-7 h-7" />
-                    </motion.a>
-                    <motion.a
-                      href="https://wa.me/6281234567890"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
-                      aria-label="Hubungi Desa Sungai Belidak melalui WhatsApp"
-                      whileHover={{ scale: 1.3, rotate: 5 }}
-                      whileTap={{ scale: 0.9 }}
-                    >
-                      <MessageCircle className="w-7 h-7" />
-                    </motion.a>
-                    <motion.a
-                      href="mailto:desasungaibelidak@example.com"
-                      className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
-                      aria-label="Kirim email ke Desa Sungai Belidak"
-                      whileHover={{ scale: 1.3, rotate: 5 }}
-                      whileTap={{ scale: 0.9 }}
-                    >
-                      <Mail className="w-7 h-7" />
-                    </motion.a>
-                    <motion.a
-                      href="https://maps.google.com/?q=Desa+Sungai+Belidak"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[var(--color-teal-400)] hover:text-[var(--color-coral-400)] transition-all duration-300"
-                      aria-label="Lihat Desa Sungai Belidak di Google Maps"
-                      whileHover={{ scale: 1.3, rotate: 5 }}
-                      whileTap={{ scale: 0.9 }}
-                    >
-                      <MapPin className="w-7 h-7" />
-                    </motion.a>
-                  </div>
-                </div>
-                <p className="text-sm text-[var(--color-teal-400)]/80 text-center max-w-2xl">
-                  © 2025 <span className="font-semibold text-white">Desa Sungai Belidak</span>. Dibuat oleh KKU Kelompok 80 Universitas Muhammadiyah Pontianak.
-                </p>
-              </motion.div>
-            </div>
-          </footer>
         </div>
       </motion.section>
     </div>

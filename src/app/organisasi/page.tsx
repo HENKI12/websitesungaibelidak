@@ -6,13 +6,9 @@ import Image from 'next/image';
 import { Menu, X, Instagram, MessageCircle, MapPin, Mail, XCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
-import { Poppins } from 'next/font/google';
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
-  display: 'swap',
-});
+
+
 
 const Organisasi = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -55,7 +51,7 @@ const Organisasi = () => {
   };
 
   return (
-    <div className={`min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 ${poppins.className} overflow-hidden`}>
+    <div className="min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 font-['Poppins'] overflow-hidden">
       <style jsx global>{`
         @keyframes pulse-slow {
           0%, 100% {
@@ -86,14 +82,16 @@ const Organisasi = () => {
       <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <div className="flex items-center space-x-4">
-            <Image
-              src="/logoo.png"
-              alt="Logo Desa Sungai Belidak"
-              width={60}
-              height={60}
-              className="object-contain"
-              priority
-            />
+            <div className="bg-white rounded-full p-2">
+              <Image
+                src="/logoo.png"
+                alt="Logo Desa Sungai Belidak"
+                width={60}
+                height={60}
+                className="object-contain"
+                priority
+              />
+            </div>
             <div className="flex flex-col">
               <h1 className="text-2xl md:text-3xl font-extrabold text-coral-300 tracking-wide">
                 Desa Sungai Belidak

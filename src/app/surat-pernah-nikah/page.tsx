@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 
 const RequirementsTemplate = () => {
-  const title = 'Persyaratan KTP Sementara';
+  const title = 'Persyaratan Pernah Nikah';
 
   const documents = [
     "Pengantar RT - 1 Lembar",

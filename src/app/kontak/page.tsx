@@ -26,7 +26,6 @@ const Kontak = () => {
     { label: 'Profil Desa', href: '/tentang' },
     { label: 'Potensi', href: '/potensi' },
     { label: 'Layanan Publik', href: '/layanan-publik' },
-    { label: 'Berita & Pengumuman', href: '/berita' },
     { label: 'Kontak', href: '/kontak' },
   ];
 
@@ -62,14 +61,16 @@ const Kontak = () => {
       <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <div className="flex items-center space-x-4">
-            <Image
-              src="/logoo.png"
-              alt="Logo Desa Sungai Belidak"
-              width={60}
-              height={60}
-              className="object-contain"
-              priority
-            />
+            <div className="bg-white rounded-full p-2">
+              <Image
+                src="/logoo.png"
+                alt="Logo Desa Sungai Belidak"
+                width={60}
+                height={60}
+                className="object-contain"
+                priority
+              />
+            </div>
             <div className="flex flex-col">
               <h1 className="text-2xl md:text-3xl font-extrabold text-coral-300 tracking-wide">
                 Desa Sungai Belidak
@@ -141,7 +142,6 @@ const Kontak = () => {
           )}
         </AnimatePresence>
       </header>
-
 
       {/* Contact Section */}
       <motion.section

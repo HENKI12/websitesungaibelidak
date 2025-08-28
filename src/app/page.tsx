@@ -16,7 +16,6 @@ const Beranda = () => {
     { label: 'Profil Desa', href: '/tentang' },
     { label: 'Potensi', href: '/potensi' },
     { label: 'Layanan Publik', href: '/layanan-publik' },
-    { label: 'Berita & Pengumuman', href: '/berita' },
     { label: 'Kontak', href: '/kontak' },
   ];
 
@@ -28,12 +27,6 @@ const Beranda = () => {
     { icon: BarChart, label: 'Potensi Ekonomi', value: 'Pertanian & Perikanan' },
   ];
 
-  // Data dummy untuk Berita Terbaru (bisa diganti dengan fetch API nanti)
-  const latestNews = [
-    { title: 'Pembangunan Jembatan Baru Selesai', date: '15 Agustus 2025', excerpt: 'Jembatan baru menghubungkan dua dusun utama telah selesai dibangun, memudahkan akses warga.', href: '/berita/pembangunan-jembatan' },
-    { title: 'Festival Budaya Desa 2025', date: '10 Agustus 2025', excerpt: 'Persiapan festival budaya tahunan sedang berlangsung. Mari ramaikan acara ini!', href: '/berita/festival-budaya' },
-    { title: 'Program Vaksinasi Massal', date: '5 Agustus 2025', excerpt: 'Program vaksinasi gratis untuk warga desa akan dilaksanakan minggu depan.', href: '/berita/program-vaksinasi' },
-  ];
 
   // Data dummy untuk Galeri Mini
   const galleryImages = [
@@ -79,14 +72,16 @@ const Beranda = () => {
       <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <div className="flex items-center space-x-4">
-            <Image
-              src="/logoo.png"
-              alt="Logo Desa Sungai Belidak"
-              width={60}
-              height={60}
-              className="object-contain"
-              priority
-            />
+            <div className="bg-white rounded-full p-2">
+              <Image
+                src="/logoo.png"
+                alt="Logo Desa Sungai Belidak"
+                width={60}
+                height={60}
+                className="object-contain"
+                priority
+              />
+            </div>
             <div className="flex flex-col">
               <h1 className="text-2xl md:text-3xl font-extrabold text-coral-300 tracking-wide">
                 Desa Sungai Belidak
@@ -158,7 +153,6 @@ const Beranda = () => {
           )}
         </AnimatePresence>
       </header>
-
       {/* Banner Section with Photo */}
       <motion.section
         initial={{ opacity: 0 }}
@@ -279,48 +273,6 @@ const Beranda = () => {
               <p className="text-gray-600 text-lg">{stat.value}</p>
             </motion.div>
           ))}
-        </div>
-      </motion.section>
-
-      {/* Fitur Baru: Berita Terbaru */}
-      <motion.section
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="max-w-5xl mx-auto px-6 py-20 bg-teal-700/5"
-      >
-        <h2 className="text-3xl md:text-4xl font-extrabold text-teal-800 text-center mb-12 leading-snug">
-          Berita & Pengumuman Terbaru
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {latestNews.map((news, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className="bg-white/80 p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 backdrop-blur-lg border border-teal-100/50"
-            >
-              <h3 className="text-xl font-semibold text-teal-700 mb-2">{news.title}</h3>
-              <p className="text-sm text-gray-500 mb-4">{news.date}</p>
-              <p className="text-gray-600 mb-4">{news.excerpt}</p>
-              <Link
-                href={news.href}
-                className="inline-flex items-center text-teal-600 hover:text-coral-500 font-semibold transition-colors duration-300"
-              >
-                Baca Selengkapnya <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-        <div className="text-center mt-8">
-          <Link
-            href="/berita"
-            className="inline-flex items-center bg-teal-600 text-white px-6 py-3 rounded-full shadow-md hover:bg-coral-500 transition-all duration-300"
-          >
-            Lihat Semua Berita <ArrowRight className="ml-2 w-5 h-5" />
-          </Link>
         </div>
       </motion.section>
 
